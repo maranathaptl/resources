@@ -1,18 +1,18 @@
 <script lang="ts">
-  import SheetMusic from '$lib/images/sheet-music.png';
-  import Chords from '$lib/images/chords.png';
-  import Lyrics from '$lib/images/lyrics.png';
-  import Recordings from '$lib/images/recording.png';
-  import Choreography from '$lib/images/choreography.png';
-  import Guidelines from '$lib/images/guidelines.png';
+  import SheetMusic from '$media/sheet-music.png';
+  import Chords from '$media/chords.png';
+  import Lyrics from '$media/lyrics.png';
+  import Recordings from '$media/recording.png';
+  import Choreography from '$media/choreography.png';
+  import Guidelines from '$media/guidelines.png';
 
-  // Low res images
-  import SheetMusicLowRes from '$lib/images/sheet-music.png.webp';
-  import ChordsLowRes from '$lib/images/chords.png.webp';
-  import LyricsLowRes from '$lib/images/lyrics.png.webp';
-  import RecordingsLowRes from '$lib/images/recording.png.webp';
-  import ChoreographyLowRes from '$lib/images/choreography.png.webp';
-  import GuidelinesLowRes from '$lib/images/guidelines.png.webp';
+  // Low res media
+  import SheetMusicLowRes from '$media/sheet-music.png.webp';
+  import ChordsLowRes from '$media/chords.png.webp';
+  import LyricsLowRes from '$media/lyrics.png.webp';
+  import RecordingsLowRes from '$media/recording.png.webp';
+  import ChoreographyLowRes from '$media/choreography.png.webp';
+  import GuidelinesLowRes from '$media/guidelines.png.webp';
 
   import MPTLTile from '$components/MPTLTile.svelte';
 </script>
@@ -63,6 +63,6 @@
     media={Guidelines}
     lowResMedia={GuidelinesLowRes}
     mediaAlt="Guidelines hero"
-    isLocked
+    link="/guidelines"
   />
 </section>

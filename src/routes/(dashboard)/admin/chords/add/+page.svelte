@@ -1,5 +1,5 @@
 <script lang="ts">
-import Guidelines from '$lib/images/guidelines.png.webp';
+import Guidelines from '$media/guidelines.png.webp';
 import MPTLFormField from '$components/MPTLFormField.svelte';
 import MPTLButton from '$components/MPTLButton.svelte';
 

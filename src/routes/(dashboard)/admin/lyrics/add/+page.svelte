@@ -1,5 +1,5 @@
 <script lang="ts">
-import Lyrics from '$lib/images/lyrics.png.webp';
+import Lyrics from '$media/lyrics.png.webp';
 import MPTLFormField from '$components/MPTLFormField.svelte';
 import MPTLButton from '$components/MPTLButton.svelte';
 

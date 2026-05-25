@@ -1,8 +1,6 @@
 import adapter from '@sveltejs/adapter-auto';
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 
-import { mdsvex } from 'mdsvex'
-
 /** @type {import('mdsvex').MdsvexOptions} */
 const mdsvexOptions = {
   extensions: ['.md', '.svx'],
@@ -19,14 +17,15 @@ const config = {
         },
       }
     }),
-    mdsvex(mdsvexOptions),
   ],
-
   kit: {
     adapter: adapter(),
     alias: {
       '$styles': './src/styles',
       '$components': './src/components',
+      '$lib': './src/lib',
+      '$media': './src/media',
+      '$db': './database',
     }
   }
 };

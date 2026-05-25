@@ -1,5 +1,5 @@
 import { supabase } from './lib/supabase';
-import { parseXml } from '../../src/lib/xmlParser';
+import { parseXml } from '../../src/lib/xml-parser';
 import { DOMParser } from 'xmldom';
 
 export async function fromFilesToDb() {

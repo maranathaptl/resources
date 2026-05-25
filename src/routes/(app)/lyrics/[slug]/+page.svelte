@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Lyrics from '$lib/images/lyrics.png.webp';
+  import Lyrics from '$media/lyrics.png.webp';
   import { page } from '$app/state';
   import LyricChunk from './LyricChunk.svelte';
   import MPTLReferences from '$components/MPTLReferences.svelte';

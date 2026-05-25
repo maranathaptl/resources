@@ -7,6 +7,15 @@
 @use 'pkg:@matteusan/himig/ms-utils';
 
 @include himig.init(
+  $extend: (
+    'transition': (
+      'time': 0.4s,
+      'easing': (
+        'smooth': cubic-bezier(0.83, 0, 0.17, 1),
+        'default': ease-in-out
+      )
+    ),
+  ),
   $accent: (
     100: #ffcaca,
     200: #f57b7b,
@@ -125,7 +134,8 @@ main.content-wrap {
   )
 );
 @include ms-card.extend('hoverable') {
-  transition: all var(--ms-transition-time) ease-in-out;
+  transition: transform var(--ms-theme-transition-time) var(--ms-theme-transition-easing-smooth),
+              box-shadow var(--ms-theme-transition-time) var(--ms-theme-transition-easing-smooth);
 
   &:hover {
     transform: translateY(-10px);
@@ -189,7 +199,7 @@ main.content-wrap {
   border-radius: himig.primitive-token-get('radius.lg');
   overflow: clip;
   position: relative;
-  transition: all var(--ms-transition-time) ease-in-out;
+  transition: all var(--ms-theme-transition-time) var(--ms-theme-transition-easing-smooth);
 
   &:hover {
     transform: translateY(-10px);
@@ -386,6 +396,31 @@ img, svg, video {
     justify-content: space-between;
     align-items: center;
     // gap: himig.primitive-token-get('gap.6xl');
+  }
+}
+
+.mptl-dialog {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-flow: column nowrap;
+  justify-content: center;
+  align-items: center;
+  position: fixed;
+  inset: 0;
+  border: none;
+  background: rgba(from #000000 r g b / 50%);
+
+  .mptl-dialog__content {
+    width: calc(100% - 50px);
+    max-width: 790px;
+    background: himig.token-get('surface-200');
+    padding: himig.primitive-token-get('padding.lg');
+    border-radius: himig.primitive-token-get('radius.lg');
+
+    @include himig.breakpoint-create('large') {
+      padding: himig.primitive-token-get('padding.xl');
+    }
   }
 }
 

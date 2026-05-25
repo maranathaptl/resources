@@ -3,7 +3,7 @@
   import { page } from '$app/state';
   import MPTLButton from '$components/MPTLButton.svelte';
   import { goto } from '$app/navigation';
-  import Lyrics from '$lib/images/lyrics.png.webp';
+  import Lyrics from '$media/lyrics.png.webp';
   import { browser } from '$app/environment';
 
   interface Props {

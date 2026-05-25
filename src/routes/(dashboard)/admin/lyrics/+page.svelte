@@ -3,7 +3,7 @@
   import { page } from '$app/state';
   import MPTLButton from '$components/MPTLButton.svelte';
   import { goto } from '$app/navigation';
-  import Lyrics from '$lib/images/lyrics.png.webp';
+  import Lyrics from '$media/lyrics.png.webp';
   import { browser } from '$app/environment';
   import { supabase } from '$lib/supabase';
 
@@ -106,7 +106,7 @@
 <section class="mptl-pathbar">
   <nav aria-label="pathbar">
     <ul class="mptl-pathbar__wrapper">
-      <li><a href="/admin">Home</a></li>
+      <li><a href="/admin">Admin</a></li>
       <li class="is-active">Lyrics</li>
     </ul>
   </nav>

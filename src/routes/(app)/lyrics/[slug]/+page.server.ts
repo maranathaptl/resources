@@ -1,4 +1,4 @@
-import { parseXml } from '$lib/xmlParser';
+import { parseXml } from '$lib/xml-parser';
 import { supabase } from '$lib/supabase';
 import { getLyricsUrl, getSheetMusicUrl } from '$lib/helpers';
 
