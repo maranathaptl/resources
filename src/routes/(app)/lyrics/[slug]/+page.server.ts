@@ -9,7 +9,7 @@ export async function load({ params }) {
 
   const lyricsData = await supabase
     .from('lyrics')
-    .select()
+    .select('*, songs(title, author)')
     .eq('id', id)
     .maybeSingle();
 
@@ -37,8 +37,8 @@ export async function load({ params }) {
 
   const lyrics = await parseXml(lyricsData.data.file);
   const header = [{
-    title: lyricsData.data.title,
-    artist: lyricsData.data.artist,
+    title: lyricsData.data.songs.title,
+    artist: lyricsData.data.songs.author,
   }];
 
   return {

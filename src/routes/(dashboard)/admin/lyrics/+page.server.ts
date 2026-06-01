@@ -18,22 +18,22 @@ export async function load({ url }) {
   const query = `${title ? `title.ilike.%${title || ''}%` : ''}${ title && artist ? ',' : '' }${artist ? `artist.ilike.%${artist || ''}%` : ''}`;
 
   const { data } = urlQuery !== '' ? await supabase
-    .from('lyrics')
-    .select('*')
+    .from('songs')
+    .select('*, lyrics!inner(id)')
     .or(query)
     .order('id', { ascending: false })
     .range(offset, offset + 26) : await supabase
-    .from('lyrics')
-    .select('*')
+    .from('songs')
+    .select('*, lyrics!inner(id)')
     .order('id', { ascending: false })
     .range(offset, offset + 26);
 
   const { count } = urlQuery !== '' ? await supabase
-    .from('lyrics')
-    .select('*', { count: 'exact', head: true })
+    .from('songs')
+    .select('*, lyrics!inner(id)', { count: 'exact', head: true })
     .or(query) : await supabase
-    .from('lyrics')
-    .select('*', { count: 'exact', head: true });
+    .from('songs')
+    .select('*, lyrics!inner(id)', { count: 'exact', head: true });
 
   return {
     files: data ?? [],

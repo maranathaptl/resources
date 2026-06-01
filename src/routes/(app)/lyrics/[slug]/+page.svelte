@@ -34,7 +34,7 @@
   <section class="mptl-lyrics-section mt-xl">
     <div style="margin: 0 auto;">
       <div class="mb-lg">
-        <h2 class="title">{ parseTitle(data.header[0].title) }</h2>
+        <h2 class="size-lg weight-bold">{ parseTitle(data.header[0].title) }</h2>
         <p class="body">{ data.header[0].artist }</p>
       </div>
       {#each data.lyrics as lyric}

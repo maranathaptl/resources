@@ -1,10 +1,10 @@
-@use 'pkg:@matteusan/himig' with ($expressive-inks: true);
-@use 'pkg:@matteusan/himig/ms-button';
-@use 'pkg:@matteusan/himig/ms-card';
-@use 'pkg:@matteusan/himig/ms-form-field';
-@use 'pkg:@matteusan/himig/ms-link';
-@use 'pkg:@matteusan/himig/ms-select-field';
-@use 'pkg:@matteusan/himig/ms-utils';
+@use '@matteusan/himig' with ($expressive-inks: true);
+@use '@matteusan/himig/ms-button';
+@use '@matteusan/himig/ms-card';
+@use '@matteusan/himig/ms-form-field';
+@use '@matteusan/himig/ms-link';
+@use '@matteusan/himig/ms-select-field';
+@use '@matteusan/himig/ms-utils';
 
 @include himig.init(
   $extend: (
@@ -17,19 +17,28 @@
     ),
   ),
   $accent: (
-    100: #ffcaca,
-    200: #f57b7b,
-    300: #f14f4f,
-    400: #e11212,
-    600: #a10808,
-    800: #5a0404,
+    100: oklch(0.885 0.06 18.357),
+    200: oklch(0.723 0.15 21.487),
+    300: oklch(0.653 0.199 24.498),
+    400: oklch(0.576 0.23 28.603),
+    600: oklch(0.448 0.18 28.695),
+    800: oklch(0.297 0.117 28.323),
   ),
-  $surface: 'ms-white',
-  $background: 'ms-white.200',
+  $surface: 'ms-neutral',
+  $background: 'ms-neutral.100',
   $disabled: (
     'default': rgba(#000, 12%),
     'ink': rgba(#000, 34%)
   ),
+  $supertitle: (
+    'family': 'family.sans-serif'
+  ),
+  $title: (
+    'family': 'family.sans-serif'
+  ),
+  $subtitle: (
+    'weight': 'weight.normal'
+  )
 );
 
 .app {
@@ -87,7 +96,7 @@ main.content-wrap {
   }
 
   &:focus {
-    @include himig.key-bind('button-outline', 2px solid rgba(himig.primitive-token-get('ms-yellow.400'), 0.5));
+    @include himig.key-bind('button-outline', 2px solid rgba(from #{himig.primitive-token-get('ms-yellow.400')} r g b / 0.5));
   }
 
   &:active {
@@ -113,7 +122,7 @@ main.content-wrap {
   }
 
   &:focus {
-    @include himig.key-bind('button-outline', 2px solid rgba(himig.primitive-token-get('ms-yellow.400'), 0.5));
+    @include himig.key-bind('button-outline', 2px solid rgba(from #{himig.primitive-token-get('ms-yellow.400')} r g b / 0.5));
   }
 
   &:active {
@@ -123,19 +132,29 @@ main.content-wrap {
     ));
   }
 }
-.ms-button {
-  // height: fit-content;
+
+.ms-card {
+  padding: himig.primitive-token-get('padding.lg');
+  border-radius: himig.primitive-token-get('radius.md');
+  background: himig.token-get('surface-200');
+
+  .ms-card__header {
+    display: flex;
+    flex-flow: row nowrap;
+    justify-content: space-between;
+    align-items: center;
+
+    .ms-card__mast {
+      display: flex;
+      flex-flow: column nowrap;
+    }
+  }
 }
-@include ms-card.render(
-  $color: (
-    'fill': 'surface-300',
-    'ink': 'surface-ink',
-    'border': 'surface-300'
-  )
-);
+
 @include ms-card.extend('hoverable') {
-  transition: transform var(--ms-theme-transition-time) var(--ms-theme-transition-easing-smooth),
-              box-shadow var(--ms-theme-transition-time) var(--ms-theme-transition-easing-smooth);
+  transition-property: transform, box-shadow;
+  transition-duration: var(--ms-time-short);
+  transition-timing-function: var(--ms-easing-smooth);
 
   &:hover {
     transform: translateY(-10px);
@@ -146,19 +165,17 @@ main.content-wrap {
     }
   }
 }
-@include ms-form-field.render();
-.ms-form-field {
-  &:has(.ms-form-field__input[type='file']) {
-    --ms-form-field-label-ink: var(--ms-theme-primary-ink) !important;
-    --ms-form-field-helper-ink: var(--ms-theme-primary-ink) !important;
-  }
+@include ms-form-field.render(
+  $color: (
+    'ink': (
+      default: 'surface-800'
+    ),
+    'border': (
+      default: 'surface-300'
+    )
+  )
+);
 
-  .ms-form-field__input[type='file'] {
-    --ms-form-field-fill: var(--ms-theme-surface-300) !important;
-    --ms-form-field-ink: var(--ms-theme-surface-ink) !important;
-    --ms-form-field-border: var(--ms-theme-surface-400) !important;
-  }
-}
 @include ms-link.render(
   $color: (
     ink: 'accent-600'
@@ -170,7 +187,7 @@ main.content-wrap {
 @include ms-utils.layout();
 @include ms-utils.color();
 @include ms-utils.struct();
-@include ms-utils.typography($include: ('preset', 'weight', 'alignment'));
+@include ms-utils.typography($include: ('preset', 'family', 'size', 'weight', 'alignment'));
 
 .mptl-hero {
   width: 100%;
@@ -195,11 +212,10 @@ main.content-wrap {
 
 .mptl-tile {
   width: 100%;
-  // height: 100%;
   border-radius: himig.primitive-token-get('radius.lg');
   overflow: clip;
   position: relative;
-  transition: all var(--ms-theme-transition-time) var(--ms-theme-transition-easing-smooth);
+  transition: all var(--ms-time-short) var(--ms-easing-smooth);
 
   &:hover {
     transform: translateY(-10px);
@@ -232,11 +248,11 @@ main.content-wrap {
     left: 0;
     right: 0;
     padding: 1rem;
-    background: rgba(himig.token-get-raw('accent-600'), 70%);
+    background: rgba(from #{himig.token-get-raw('accent-600')} r g b / 70%);
     color: white;
     opacity: himig.key-create('tile-opacity', 1);
     z-index: 1;
-    transition: all var(--ms-transition-time) ease-in-out;
+    transition: all var(--ms-time-short) ease-in-out;
     display: flex;
     flex-flow: row nowrap;
     justify-content: start;
@@ -298,7 +314,7 @@ main.content-wrap {
         &::after {
           content: '/';
           margin: 0 0.4rem;
-          color: himig.token-get('surface-ink');
+          color: himig.token-get('surface-400');
         }
       }
     }
@@ -335,7 +351,7 @@ img, svg, video {
 }
 
 .highlighted {
-  background: var(--ms-theme-accent-alpha-400);
+  background: rgba(from var(--ms-accent-400) r g b / 40%);
 }
 
 .mptl-lyric-chunk {
@@ -369,17 +385,17 @@ img, svg, video {
 }
 
 .primary-blink {
-  background: himig.token-get('primary-alpha-800');
+  background: rgba(from #{himig.token-get('primary-800')} r g b / 0.8);
   animation: blink 1s infinite;
 }
 
 .accent-blink {
-  background: himig.token-get('accent-alpha-600');
+  background: rgba(from #{himig.token-get('accent-600')} r g b / 0.6);
   animation: blink 1s infinite;
 }
 
 .surface-blink {
-  background: himig.token-get('surface-alpha-800');
+  background: rgba(from #{himig.token-get('surface-800')} r g b / 0.8);
   animation: blink 1s infinite;
 }
 

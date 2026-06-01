@@ -30,24 +30,19 @@ export const actions = {
       .getPublicUrl(<string>addToLyricsBucket.data?.path);
 
     try {
-      await supabase
-        .from('lyrics')
-        .insert({
-          title,
-          artist,
-          file: fromLyricsBucket.data?.publicUrl,
-        });
-    } catch (e) {
-      console.log(e);
-    }
-
-    try {
-      await supabase
+      const songId = await supabase
         .from('songs')
         .insert({
           title,
           author: artist,
           category,
+        }).select('id').single();
+
+      await supabase
+        .from('lyrics')
+        .insert({
+          file: fromLyricsBucket.data?.publicUrl,
+          'song_id': songId
         });
     } catch (e) {
       console.log(e);

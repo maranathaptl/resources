@@ -19,7 +19,7 @@
           </svg>
         </i>
       {/if}
-      <h3 class="subtitle">{title}</h3>
+      <h3 class="size-lg weight-bold">{title}</h3>
     </div>
     <img src={media} alt={mediaAlt}/>
   </div>
@@ -34,7 +34,7 @@
             </svg>
           </i>
         {/if}
-        <h3 class="subtitle">{title}</h3>
+        <h3 class="size-lg weight-bold">{title}</h3>
       </div>
       <img src={media} alt={mediaAlt}/>
     </div>

@@ -22,7 +22,7 @@
   </nav>
 </section>
 
-<h1 class="title">{ data.pieceName }</h1>
+<h1 class="size-lg weight-bold">{ data.pieceName }</h1>
 {#if data.files.length !== 0}
   <section class="grid-container">
     {#each data.files as file}
@@ -44,7 +44,7 @@
   </section>
 {:else}
   <section class="grid pi-center w-full p-xl @large:p-2xl">
-    <p class="subtitle weight-light align-center">No files found</p>
+    <p class="size-md weight-light align-center">No files found</p>
   </section>
 {/if}
 

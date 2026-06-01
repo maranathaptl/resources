@@ -1,8 +1,8 @@
 <script lang="ts">
   import { page } from '$app/state';
-  import '$styles/main.scss';
   import MPTLNavbarItem from '$components/MPTLNavbarItem.svelte';
   import type { LayoutProps } from './$types';
+  import '$styles/main.scss';
 
   let { children }: LayoutProps = $props();
 </script>
@@ -12,7 +12,7 @@
     <header class="pt-xl px-xl @large:pt-2xl">
       <section class="w-full max-w-xl mx-auto flex flow-column @medium:flow-row wrap-none gap-md jc-space-between ai-center">
         <a href="/" class="inline-block flex ai-center gap-sm">
-          <h1 class="title">Maranatha Resources</h1>
+          <h1 class="size-lg weight-bold">Maranatha Resources</h1>
         </a>
         {#if page.url.pathname !== '/'}
           <nav class="mptl-navbar">

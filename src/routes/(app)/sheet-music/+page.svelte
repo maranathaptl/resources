@@ -20,7 +20,7 @@
   </nav>
 </section>
 
-<h1 class="title">Sheet Music</h1>
+<h1 class="size-lg weight-bold">Sheet Music</h1>
 <section class="grid-container">
   {#each data.sheets as sheet}
     <a href={`/sheet-music/${sheet.slug.toString()}`}>

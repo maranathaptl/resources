@@ -6,6 +6,8 @@
   import Lyrics from '$media/lyrics.png.webp';
   import { browser } from '$app/environment';
   import { supabase } from '$lib/supabase';
+  import MPTLCard from '$components/MPTLCard.svelte';
+  import MPTLCardHeader from '$components/MPTLCardHeader.svelte';
 
   interface Props {
     data: any;
@@ -158,8 +160,8 @@
 {#if files.length > 0}
   <section class="grid-container">
     {#each files as item}
-      <div class="ms-card">
-        <header class="ms-card__header">
+      <MPTLCard>
+        <section class="ms-card__header">
           <div class="ms-card__mast" style="max-width: calc(100% - 120px)">
             <p class="weight-bold truncate-1" title="{item.title}">{item.title}</p>
             <small class="small truncate-1">{item.artist === 'Unknown' ? 'Unknown Artist' : item.artist }</small>
@@ -180,8 +182,8 @@
               {/snippet}
             </MPTLButton>
           </div>
-        </header>
-      </div>
+        </section>
+      </MPTLCard>
     {/each}
   </section>
 {:else}

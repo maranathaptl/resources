@@ -28,7 +28,7 @@
 
 {#if references.length > 0 || linkedReferences}
   <section>
-    <h2 class="title mt-xl">References</h2>
+    <h2 class="size-lg weight-bold mt-xl">References</h2>
     <ul class="mptl-references">
       {#if references.length > 0}
         {#each references as reference}
@@ -50,7 +50,7 @@
   </section>
 {:else}
   <section>
-    <h2 class="title mt-xl">References</h2>
+    <h2 class="size-lg weight-bold mt-xl">References</h2>
     <ul class="mptl-references">
       {#if hasFile}
         <MPTLReferenceItem type="file" url={file}>OpenLP File</MPTLReferenceItem>

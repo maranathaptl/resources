@@ -1,10 +1,13 @@
 <script lang="ts">
-  import MPTLFormField from '$components/MPTLFormField.svelte';
-  import { page } from '$app/state';
-  import MPTLButton from '$components/MPTLButton.svelte';
   import { goto } from '$app/navigation';
-  import Lyrics from '$media/lyrics.png.webp';
+  import { page } from '$app/state';
   import { browser } from '$app/environment';
+  import MPTLFormField from '$components/MPTLFormField.svelte';
+  import MPTLButton from '$components/MPTLButton.svelte';
+  import Lyrics from '$media/lyrics.png.webp';
+  import MPTLCardContent from '$components/MPTLCardContent.svelte';
+  import MPTLCard from '$components/MPTLCard.svelte';
+  import MPTLCardHeader from '$components/MPTLCardHeader.svelte';
 
   interface Props {
     data: any;
@@ -98,7 +101,7 @@
   </nav>
 </section>
 
-<h1 class="title">Lyrics</h1>
+<h1 class="size-lg weight-bold">Lyrics</h1>
 <form class="flex flow-row wrap-none gap-sm ai-center" onsubmit={() => handleSearch()}>
   <MPTLFormField label="Search lyrics" bind:value name="q" />
   <MPTLButton nativeType="submit" type="outlined icon-only">
@@ -135,16 +138,12 @@
 {#if files.length > 0}
   <section class="grid-container">
     {#each files as item}
-      <a href={`/lyrics/${encodeURI(`${parseForUrl(item.title)}--${item.id}`)}`}>
-        <div class="ms-card is-hoverable">
-          <header class="ms-card__header">
-            <div class="ms-card__mast">
-              <p class="weight-bold truncate-1">{item.title}</p>
-              <small class="small">{item.artist === 'Unknown' ? 'Unknown Artist' : item.artist }</small>
-            </div>
-          </header>
-        </div>
-      </a>
+      <MPTLCard type="hoverable" link={`/lyrics/${encodeURI(`${parseForUrl(item.title)}--${item.id}`)}`}>
+        <MPTLCardHeader>
+          <p class="weight-bold truncate-1">{item.title}</p>
+          <small class="small">{item.author === 'Unknown' ? 'Unknown Artist' : item.author }</small>
+        </MPTLCardHeader>
+      </MPTLCard>
     {/each}
   </section>
 {:else}
