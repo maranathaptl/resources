@@ -1,5 +1,0 @@
-allowBuilds:
-  '@parcel/watcher': true
-  esbuild: true
-  supabase: true
-  svelte-preprocess: true
