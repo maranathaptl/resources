@@ -5,7 +5,6 @@
   import MPTLFormField from '$components/MPTLFormField.svelte';
   import MPTLButton from '$components/MPTLButton.svelte';
   import Lyrics from '$media/lyrics.png.webp';
-  import MPTLCardContent from '$components/MPTLCardContent.svelte';
   import MPTLCard from '$components/MPTLCard.svelte';
   import MPTLCardHeader from '$components/MPTLCardHeader.svelte';
 

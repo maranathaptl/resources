@@ -182,7 +182,16 @@ main.content-wrap {
   )
 );
 
-@include ms-select-field.render();
+@include ms-select-field.render(
+  $color: (
+    'ink': (
+      default: 'surface-800'
+    ),
+    'border': (
+      default: 'surface-300'
+    )
+  )
+);
 
 @include ms-utils.layout();
 @include ms-utils.color();
@@ -452,4 +461,48 @@ img, svg, video {
   100% {
     opacity: 1;
   }
+}
+
+.ms-select-field__data-list {
+  width: 100%;
+  display: himig.key-create('select-field-data-list-display', none);
+  flex-flow: column nowrap;
+  position: absolute;
+  top: calc(100% + #{himig.primitive-token-get('gap.xs')});
+  border: 2px solid himig.key-create('select-field-data-list-border', himig.token-get('surface-400'));
+  border-radius: himig.key-create('select-field-data-list-radius', himig.key-get-raw('select-field-radius'));
+  list-style: none;
+  z-index: 1;
+
+  &.is-open {
+    @include himig.key-bind('select-field-data-list-display', flex);
+  }
+
+  .ms-select-field__data-list__item {
+    --calculated-radius: calc(#{himig.key-get-raw('select-field-radius')} - 0.135rem);
+    background-color: himig.key-create('select-field-data-list-item-fill', himig.token-get('surface-200'));
+    padding: himig.key-create('select-field-data-list-padding', #{himig.primitive-token-get('padding.xs')} #{himig.primitive-token-get('padding.md')});
+    border-radius: himig.key-create('select-field-data-list-item-radius', none);
+
+    &:first-child {
+      @include himig.key-bind('select-field-data-list-item-radius', var(--calculated-radius) var(--calculated-radius) 0 0);
+    }
+
+    &:last-child {
+      @include himig.key-bind('select-field-data-list-item-radius', 0 0 var(--calculated-radius) var(--calculated-radius));
+    }
+
+    &:only-child {
+      @include himig.key-bind('select-field-data-list-item-radius', var(--calculated-radius));
+    }
+
+    &:hover {
+      @include himig.key-bind('select-field-data-list-item-fill', himig.token-get('surface-300'));
+      cursor: pointer;
+    }
+  }
+}
+
+.ms-select-field__helper {
+  font-size: himig.primitive-token-get('size.xs');
 }
