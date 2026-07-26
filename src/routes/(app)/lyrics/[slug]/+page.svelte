@@ -6,8 +6,8 @@
 
   let { data } = $props();
 
-  function parseTitle(title: string): string {
-    return title.replace(/\w\S*/g, (txt) => txt.charAt(0).toUpperCase() + txt.substring(1).toLowerCase());
+  function parseTitle(title: string|null): string {
+    return title?.replace(/\w\S*/g, (txt) => txt.charAt(0).toUpperCase() + txt.substring(1).toLowerCase()) || 'Title';
   }
 
   const id = page.url.href.split('#')[1] ? page.url.href.split('#')[1] : '';

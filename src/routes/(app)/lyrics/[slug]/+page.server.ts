@@ -1,52 +1,62 @@
-import { parseXml } from '$lib/xml-parser';
-import { supabase } from '$lib/supabase';
+import { db } from '$lib/drizzle';
+import { lyrics, songs, references, resourcesLinks } from '$db/schema';
 import { getLyricsUrl, getSheetMusicUrl } from '$lib/helpers';
+import { parseXml } from '$lib/xml-parser';
+import { eq } from 'drizzle-orm';
 
 export const prerender = false;
 
 export async function load({ params }) {
-  const id = params.slug.replaceAll('/', '').split('-').findLast((el: string) => !isNaN(parseInt(el))) || '';
+  const _id = Number(params.slug.replaceAll('/', '').split('-').findLast((el: string) => !isNaN(parseInt(el))) || '');
 
-  const lyricsData = await supabase
-    .from('lyrics')
-    .select('*, songs(title, author)')
-    .eq('id', id)
-    .maybeSingle();
+  const lyricsRow = await db
+    .select({
+      id: lyrics.id,
+      file: lyrics.file,
+      songTitle: songs.title,
+      songAuthor: songs.author,
+    })
+    .from(lyrics)
+    .innerJoin(songs, eq(lyrics.songId, songs.id))
+    .where(eq(lyrics.id, _id))
+    .then((rows) => rows[0] ?? null);
 
-  const referencesData = await supabase
-    .from('references')
+  const referencesData = await db
     .select()
-    .eq('lyrics_id', lyricsData.data.id);
+    .from(references)
+    .where(eq(references.lyricsId, lyricsRow.id));
 
-  const linkedReferences = await supabase
-    .from('resources_links')
+  const linkedReferences = await db
     .select()
-    .eq(`lyrics_id`, lyricsData.data.id)
-    .maybeSingle();
+    .from(resourcesLinks)
+    .where(eq(resourcesLinks.lyricsId, lyricsRow.id))
+    .then((rows) => rows[0] ?? null);
 
   let finalLinkedReferences;
 
-  if (!linkedReferences.data) {
+  if (!linkedReferences) {
     finalLinkedReferences = null;
   } else {
     finalLinkedReferences = {
-      lyrics: await getLyricsUrl(linkedReferences.data ? linkedReferences.data.lyrics_id : undefined),
-      sheet_music: await getSheetMusicUrl(linkedReferences.data ? linkedReferences.data.sheet_music_id : undefined)
-    }
+      lyrics: await getLyricsUrl(linkedReferences.lyricsId),
+      sheet_music: await getSheetMusicUrl(linkedReferences.sheetMusicId),
+    };
   }
 
-  const lyrics = await parseXml(lyricsData.data.file);
-  const header = [{
-    title: lyricsData.data.songs.title,
-    artist: lyricsData.data.songs.author,
-  }];
+  const parsedLyrics = await parseXml(lyricsRow.file);
+  const header = [
+    {
+      title: lyricsRow.songTitle,
+      artist: lyricsRow.songAuthor,
+    },
+  ];
 
   return {
     header: header || [],
-    lyrics: lyrics.results || [],
-    references: referencesData.data || [],
+    lyrics: parsedLyrics.results || [],
+    references: referencesData || [],
     linkedReferences: finalLinkedReferences,
-    lyricsId: lyricsData.data.id,
-    lyricsFile: lyricsData.data.file
-  }
+    lyricsId: lyricsRow.id,
+    lyricsFile: lyricsRow.file,
+  };
 }

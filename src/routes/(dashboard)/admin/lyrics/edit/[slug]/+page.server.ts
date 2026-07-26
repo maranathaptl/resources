@@ -1,29 +1,40 @@
-import { supabase } from '$lib/supabase';
+import { db } from '$lib/drizzle';
+import { songs, lyrics } from '$db/schema'; // adjust to your actual schema path
+import { supabase } from '$lib/supabase'; // still needed for Storage — Drizzle has no file storage API
+import { eq } from 'drizzle-orm';
 import { fail } from '@sveltejs/kit';
 
 export const prerender = false;
-let metaData = {};
 
 export async function load({ params }) {
-  const id = params.slug.replaceAll('/', '').split('-').findLast((el: string) => !isNaN(parseInt(el))) || '';
+  const id = Number(params.slug.replaceAll('/', '').split('-').findLast((el: string) => !isNaN(parseInt(el))) || '');
 
-  const lyricsData = await supabase
-    .from('lyrics')
-    .select('*, songs(id, title, author)')
-    .eq('song_id', id)
-    .maybeSingle();
+  const lyricsRow = await db
+    .select({
+      id: lyrics.id,
+      file: lyrics.file,
+      songId: songs.id,
+      songTitle: songs.title,
+      songAuthor: songs.author,
+    })
+    .from(lyrics)
+    .innerJoin(songs, eq(lyrics.songId, songs.id))
+    .where(eq(lyrics.songId, id))
+    .then((rows) => rows[0] ?? null);
 
-  const header = [{
-    title: lyricsData.data.songs.title,
-    artist: lyricsData.data.songs.author,
-  }];
+  const header = [
+    {
+      title: lyricsRow.songTitle,
+      artist: lyricsRow.songAuthor,
+    },
+  ];
 
   return {
     header: header || [],
-    songId: lyricsData.data.songs.id,
-    lyricsId: lyricsData.data.id,
-    lyricsFile: lyricsData.data.file
-  }
+    songId: lyricsRow.songId,
+    lyricsId: lyricsRow.id,
+    lyricsFile: lyricsRow.file,
+  };
 }
 
 export const actions = {
@@ -37,19 +48,16 @@ export const actions = {
 
     if (!id) return fail(400, { id, idMissing: true });
 
-    const { data, error } = await supabase
-      .from('songs')
-      .select()
-      .eq('id', id);
+    const data = await db.select().from(songs).where(eq(songs.id, id));
 
-    console.log('found:', data, error);
-
-    const { data: updateData, error: updateError } = await supabase
-      .from('songs')
-      .update({ title, author: artist })
-      .eq('id', id);
-
-    if (updateError) return fail(500, { error: updateError });
+    try {
+      await db
+        .update(songs)
+        .set({ title: title as string, author: artist as string })
+        .where(eq(songs.id, id));
+    } catch (updateError) {
+      return fail(500, { error: updateError });
+    }
 
     if (file instanceof File && file.size > 0 && title && artist) {
       const { data: uploadData, error: uploadError } = await supabase
@@ -61,7 +69,6 @@ export const actions = {
           contentType: 'text/xml',
         });
 
-
       if (uploadError) return fail(500, { error: uploadError });
 
       const fromLyricsBucket = supabase
@@ -69,16 +76,20 @@ export const actions = {
         .from('lyrics')
         .getPublicUrl(<string>uploadData?.path);
 
-      const { error } = await supabase
-        .from('lyrics')
-        .upsert({
-          song_id: id,
-          file: fromLyricsBucket.data?.publicUrl,
-        });
-
-      if (error) {
+      try {
+        await db
+          .insert(lyrics)
+          .values({
+            songId: id,
+            file: fromLyricsBucket.data?.publicUrl,
+          })
+          .onConflictDoUpdate({
+            target: lyrics.songId,
+            set: { file: fromLyricsBucket.data?.publicUrl },
+          });
+      } catch (error) {
         return fail(500, { error });
       }
     }
-  }
-}
+  },
+};

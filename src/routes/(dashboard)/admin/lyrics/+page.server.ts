@@ -1,4 +1,5 @@
 import { supabase } from '$lib/supabase';
+import type { PostgrestFilterBuilder } from '@supabase/supabase-js';
 
 export const prerender = false;
 
@@ -13,7 +14,7 @@ export async function load({ url }) {
   const title = separatorIndex !== -1 ? urlQuery.substring(0, separatorIndex - 1).trim() : urlQuery.trim();
   const artist = separatorIndex !== -1 ? urlQuery.substring(separatorIndex + 2).trim() : urlQuery.trim();
 
-  const buildQuery = (base) => {
+  const buildQuery = (base: PostgrestFilterBuilder<any, any, any, any[], "songs", unknown, "GET">) => {
     if (!urlQuery) return base;
 
     if (separatorIndex !== -1) {

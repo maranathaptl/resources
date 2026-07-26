@@ -25,7 +25,7 @@ const config = {
       '$components': './src/components',
       '$lib': './src/lib',
       '$media': './src/media',
-      '$db': './database',
+      '$db': './src/database',
     }
   }
 };

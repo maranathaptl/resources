@@ -2,8 +2,13 @@
 import Lyrics from '$media/lyrics.png.webp';
 import MPTLFormField from '$components/MPTLFormField.svelte';
 import MPTLButton from '$components/MPTLButton.svelte';
+import MPTLSelectField from '$components/MPTLSelectField.svelte';
+let {
+  data,
+  form
+} = $props();
 
-export let form;
+let songs = $derived(data.files);
 </script>
 
 <svelte:head>
@@ -23,19 +28,35 @@ export let form;
   </nav>
 </section>
 
-<h1 class="title">Add Lyrics</h1>
+<h1 class="size-lg weight-bold">Add Lyrics</h1>
 
-<form method="post" enctype="multipart/form-data" class="flex flow-column gap-md p-xl r-lg fill-surface-300">
-  <MPTLFormField required label="Title" type="text" name="title" error={form?.titleMissing} helper={form?.titleMissing ? 'Title field is required.' : undefined} value={form?.title ? form?.title : ''} />
+<form method="post" enctype="multipart/form-data" class="flex flow-column gap-md p-xl r-lg fill-surface-200">
+  <MPTLSelectField
+    required
+    label="Title"
+    name="title"
+    error={form?.titleMissing}
+    helper={form?.titleMissing ? 'Title field is required.' : undefined}
+    value={form?.title ? form?.title : ''}
+    nativeType="combobox"
+    onCreateLabel="Create new song"
+    options={songs.flatMap(song => ({
+      value: song.id,
+      label: song.title,
+    }))}
+    isCreationEnabled
+  />
   <MPTLFormField required label="Artist" type="text" name="artist" error={form?.artistMissing} helper={form?.artistMissing ? 'Artist field is required.' : 'Put \'Unknown Artist\' if there are no known artists.'} value={form?.artist ? form?.artist : ''} />
-  <label class="ms-select-field">
-    <span class="ms-select-field__label">Category</span>
-    <select class="ms-select-field__input" name="category" required>
-      <option value="praising">Praising</option>
-      <option value="worship">Worship</option>
-    </select>
-  </label>
-  <label class="flex flow-column gap-sm py-md px-lg r-sm" class:ink-error-400={form?.fileMissing} style={`border: 2px solid var(--ms-theme-${ form?.fileMissing ? 'error' : 'surface' }-400);`}>
+  <MPTLSelectField
+    required
+    name="category"
+    label="Category"
+    options={[
+      {value: 'praising', label: 'Praising', selected: true},
+      {value: 'worship', label: 'Worship'},
+    ]}
+  />
+  <label class="flex flow-column gap-sm py-md px-lg r-sm" class:ink-error-400={form?.fileMissing} style={`border: 1px solid var(--ms-${ form?.fileMissing ? 'error-400' : 'surface-300' });`}>
     <span class="small weight-normal">File (.xml)</span>
     <input type="file" required name="file" accept="text/xml" value={form?.file ? form?.file : null} />
   </label>

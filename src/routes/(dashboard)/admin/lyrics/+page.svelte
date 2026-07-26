@@ -7,7 +7,6 @@
   import { browser } from '$app/environment';
   import { supabase } from '$lib/supabase';
   import MPTLCard from '$components/MPTLCard.svelte';
-  import MPTLCardHeader from '$components/MPTLCardHeader.svelte';
 
   interface Props {
     data: any;

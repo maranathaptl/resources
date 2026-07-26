@@ -8,17 +8,18 @@
     class: CLASS,
     type,
     link,
-    nativeType,
+    nativeType = 'button',
     isDisabled = false,
     ...props
   } : {
-    children: Optional<any>,
-    icon: Optional<any>
-    class: Optional<any>,
-    type: Optional<string>,
-    link: Optional<string>,
-    nativeType: Optional<'button'|'submit'|'reset'>,
-    isDisabled: boolean
+    children?: Optional<unknown|any>,
+    icon?: Optional<unknown|any>
+    class?: Optional<any>,
+    type?: Optional<string>,
+    link?: Optional<string>,
+    nativeType?: Optional<'button'|'submit'|'reset'>,
+    isDisabled?: Optional<boolean>
+    onclick?: (e: any) => void,
   } = $props();
 </script>
 

@@ -1,4 +1,6 @@
-import { supabase } from '$lib/supabase';
+import { db } from '$lib/drizzle';
+import { songs, lyrics } from '$db/schema'; // adjust to your actual schema path
+import { and, or, ilike, eq, exists, desc, sql } from 'drizzle-orm';
 
 export const prerender = false;
 
@@ -13,29 +15,34 @@ export async function load({ url }) {
   const title = separatorIndex !== -1 ? urlQuery.substring(0, separatorIndex - 1).trim() : urlQuery.trim();
   const artist = separatorIndex !== -1 ? urlQuery.substring(separatorIndex + 2).trim() : urlQuery.trim();
 
-  const buildQuery = (base) => {
-    if (!urlQuery) return base;
+  // songs that have at least one matching lyrics row (equivalent to lyrics!inner)
+  const hasLyrics = exists(
+    db.select({ id: lyrics.id }).from(lyrics).where(eq(lyrics.songId, songs.id))
+  );
 
-    if (separatorIndex !== -1) {
-      return base
-        .ilike('title', `%${title}%`)
-        .ilike('author', `%${artist}%`);
-    } else {
-      return base.or(`title.ilike.%${urlQuery}%,author.ilike.%${urlQuery}%`);
-    }
-  };
+  const searchCondition = !urlQuery
+    ? undefined
+    : separatorIndex !== -1
+      ? and(ilike(songs.title, `%${title}%`), ilike(songs.author, `%${artist}%`))
+      : or(ilike(songs.title, `%${urlQuery}%`), ilike(songs.author, `%${urlQuery}%`));
 
-  const base = supabase.from('songs').select('*, lyrics!inner(id)');
-  const countBase = supabase.from('songs').select('*, lyrics!inner(id)', { count: 'exact', head: true });
+  const whereClause = searchCondition ? and(hasLyrics, searchCondition) : hasLyrics;
 
-  const { data } = await buildQuery(base)
-    .order('id', { ascending: false })
-    .range(offset, offset + 26);
+  const data = await db
+    .select()
+    .from(songs)
+    .where(whereClause)
+    .orderBy(desc(songs.id))
+    .limit(27)
+    .offset(offset);
 
-  const { count } = await buildQuery(countBase);
+  const [{ count }] = await db
+    .select({ count: sql<number>`count(*)`.mapWith(Number) })
+    .from(songs)
+    .where(whereClause);
 
   return {
-    files: data ?? [],
+    songs: data ?? [],
     count: count ?? 0,
   };
 }

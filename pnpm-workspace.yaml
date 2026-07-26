@@ -1,0 +1,6 @@
+allowBuilds:
+  '@parcel/watcher': set this to true or false
+  esbuild: set this to true or false
+  inotify: set this to true or false
+  supabase: set this to true or false
+  svelte-preprocess: set this to true or false

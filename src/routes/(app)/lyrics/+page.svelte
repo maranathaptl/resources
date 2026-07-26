@@ -18,7 +18,7 @@
   let value = $state(page.url.searchParams.get('q') || '');
   let staticValue: string = $state('');
 
-  let files = $derived(data.files);
+  let songs = $derived(data.songs);
   let count = $derived(data.count);
 
   $effect(() => {
@@ -112,7 +112,7 @@
   </MPTLButton>
 </form>
 
-{#if files.length > 0}
+{#if songs.length > 0}
   <form onsubmit={(e) => handlePageChange(e)}>
     <section class="w-full flex gap-sm jc-center ai-center">
       <MPTLButton nativeType="button" type="outlined icon-only" isDisabled={parseInt(currPage) - 1 === 0} onclick={(e) => prevPage(e)}>
@@ -125,7 +125,7 @@
       <input type="text" bind:value={currPage} style="padding: 0.5rem; width: calc(3ch + 1rem); font-size: 14px"> / <span>{Math.ceil(count / 27)}</span>
       <MPTLButton nativeType="button" type="outlined icon-only" isDisabled={Math.ceil(count / 27) === parseInt(currPage)} onclick={(e) => nextPage(e)}>
         {#snippet icon()}
-          <svg slot="icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
             <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
           </svg>
         {/snippet}
@@ -134,13 +134,13 @@
   </form>
 {/if}
 
-{#if files.length > 0}
+{#if songs.length > 0}
   <section class="grid-container">
-    {#each files as item}
-      <MPTLCard type="hoverable" link={`/lyrics/${encodeURI(`${parseForUrl(item.title)}--${item.id}`)}`}>
+    {#each songs as song}
+      <MPTLCard type="hoverable" link={`/lyrics/${encodeURI(`${parseForUrl(song.title)}--${song.id}`)}`}>
         <MPTLCardHeader>
-          <p class="weight-bold truncate-1">{item.title}</p>
-          <small class="small">{item.author === 'Unknown' ? 'Unknown Artist' : item.author }</small>
+          <p class="weight-bold truncate-1">{song.title}</p>
+          <small class="small">{song.author === 'Unknown' ? 'Unknown Artist' : song.author }</small>
         </MPTLCardHeader>
       </MPTLCard>
     {/each}
@@ -149,7 +149,7 @@
   <p class="align-center my-xl">No lyrics found with the terms "{staticValue}".</p>
 {/if}
 
-{#if files.length > 0}
+{#if songs.length > 0}
   <form onsubmit={(e) => handlePageChange(e)}>
     <section class="w-full flex gap-sm jc-center ai-center">
       <MPTLButton nativeType="button" type="outlined icon-only" isDisabled={parseInt(currPage) - 1 === 0} onclick={(e) => prevPage(e)}>
@@ -162,7 +162,7 @@
       <input type="text" bind:value={currPage} style="padding: 0.5rem; width: calc(3ch + 1rem); font-size: 14px"> / <span>{Math.ceil(count / 27)}</span>
       <MPTLButton nativeType="button" type="outlined icon-only" isDisabled={Math.ceil(count / 27) === parseInt(currPage)} onclick={(e) => nextPage(e)}>
         {#snippet icon()}
-          <svg slot="icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
             <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
           </svg>
         {/snippet}

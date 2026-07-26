@@ -18,13 +18,13 @@ export function toArray<T>(value: T|T[]): T[] {
   return Array.isArray(value) ? value : Array.prototype.slice.call(value);
 }
 
-export async function getLyricsUrl(id?: number) {
+export async function getLyricsUrl(id?: number|null) {
   if (!id) return '';
   const { data } = await supabase.from('lyrics').select().eq('id', id).maybeSingle();
   return `/lyrics/${ data.title.toLowerCase().replaceAll(' ', '-') }--${ id }`;
 }
 
-export async function getSheetMusicUrl(id?: number) {
+export async function getSheetMusicUrl(id?: number|null) {
   if (!id) return '';
   const { data } = await supabase.from('sheet_music').select().eq('id', id).maybeSingle();
   return `/sheet-music/${ data.slug }`;
