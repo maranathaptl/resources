@@ -30,7 +30,7 @@
   </nav>
 </section>
 
-<section class="grid cols-1 @medium:cols-2">
+<section class="grid cols-1 gap-xl @medium:cols-2">
   <section class="mptl-lyrics-section mt-xl">
     <div style="margin: 0 auto;">
       <div class="mb-lg">

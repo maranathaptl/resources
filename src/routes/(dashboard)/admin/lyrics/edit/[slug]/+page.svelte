@@ -3,9 +3,12 @@
   import MPTLFormField from '$components/MPTLFormField.svelte';
   import MPTLButton from '$components/MPTLButton.svelte';
   import { goto } from '$app/navigation';
+  import { enhance } from '$app/forms';
 
   export let data: any = [];
   export let form;
+
+  let isSubmitting = false;
 
   function parseTitle(title: string): string {
     return title.replace(/\w\S*/g, (txt) => txt.charAt(0).toUpperCase() + txt.substring(1).toLowerCase());
@@ -37,7 +40,21 @@
 </section>
 
 <section>
-  <form method="post" enctype="multipart/form-data" class="w-full flex flow-column wrap-none gap-md p-xl r-md fill-surface-200">
+  <form
+    method="post"
+    enctype="multipart/form-data"
+    class="w-full flex flow-column wrap-none gap-md p-xl r-md fill-surface-200"
+    use:enhance={() => {
+      isSubmitting = true;
+      return async ({ update }) => {
+        await update({
+          reset: false,
+          invalidateAll: false
+        });
+        isSubmitting = false;
+      };
+    }}
+  >
     <div class="none">
       <MPTLFormField label="ID" name="id" value={data.songId} />
     </div>
@@ -66,7 +83,9 @@
     </div>
     <div class="flex gap-sm jc-end">
       <MPTLButton onclick={(e) => promptWithoutSaving(e)} type="error outlined">Cancel</MPTLButton>
-      <MPTLButton nativeType="submit" type="warning filled">Save</MPTLButton>
+      <MPTLButton nativeType="submit" type="warning filled" isDisabled={isSubmitting}>
+        {isSubmitting ? 'Saving…' : 'Save'}
+      </MPTLButton>
     </div>
   </form>
 </section>

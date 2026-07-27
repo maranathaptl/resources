@@ -2,11 +2,13 @@
   import { page } from '$app/state';
   import MPTLNavbarItem from '$components/MPTLNavbarItem.svelte';
   import type { LayoutProps } from './$types';
+  import MPTLLoadingBar from '$components/MPTLLoadingBar.svelte';
   import '$styles/main.scss';
 
   let { children }: LayoutProps = $props();
 </script>
 
+<MPTLLoadingBar />
 <div class="app">
   <section class="flex flow-column gap-xl wrap-none">
     <header class="pt-xl px-xl @large:pt-2xl">
