@@ -1,5 +1,5 @@
-import { supabase } from '#lib/supabase';
-import { getLyricsUrl, getSheetMusicUrl } from '#lib/helpers';
+import { supabase } from '#lib/supabase.ts';
+import { getLyricsUrl, getSheetMusicUrl } from '#lib/helpers.ts';
 
 export async function load({ params }) {
   const sheetMusicData = await supabase.storage.from('sheet-music').list(params.slug, {

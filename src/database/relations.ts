@@ -1,5 +1,5 @@
-import { relations } from 'drizzle-orm/relations';
-import { songs, lyrics, choreography, references, sheetMusic, resourcesLinks } from './schema';
+import { relations } from "drizzle-orm/_relations";
+import { songs, lyrics, choreography, references, sheetMusic, resourcesLinks, user, session, account } from './schema';
 
 export const lyricsRelations = relations(lyrics, ({ one, many }) => ({
   song: one(songs, {
@@ -51,5 +51,24 @@ export const resourcesLinksRelations = relations(resourcesLinks, ({ one }) => ({
   sheetMusic: one(sheetMusic, {
     fields: [resourcesLinks.sheetMusicId],
     references: [sheetMusic.id]
+  }),
+}));
+
+export const userRelations = relations(user, ({ many }) => ({
+  sessions: many(session),
+  accounts: many(account),
+}));
+
+export const sessionRelations = relations(session, ({ one }) => ({
+  user: one(user, {
+    fields: [session.userId],
+    references: [user.id],
+  }),
+}));
+
+export const accountRelations = relations(account, ({ one }) => ({
+  user: one(user, {
+    fields: [account.userId],
+    references: [user.id],
   }),
 }));

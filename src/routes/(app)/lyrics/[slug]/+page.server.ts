@@ -1,7 +1,7 @@
-import { db } from '#lib/drizzle';
-import { lyrics, songs, references, resourcesLinks } from '#db/schema';
-import { getLyricsUrl, getSheetMusicUrl } from '#lib/helpers';
-import { parseXml } from '#lib/xml-parser';
+import { db } from '#lib/drizzle.ts';
+import { lyrics, songs, references, resourcesLinks } from '#db/schema.ts';
+import { getLyricsUrl, getSheetMusicUrl } from '#lib/helpers.ts';
+import { parseXml } from '#lib/xml-parser.ts';
 import { eq } from 'drizzle-orm';
 
 export const prerender = false;

@@ -2,6 +2,7 @@ allowBuilds:
   '@parcel/watcher': true
   esbuild: true
   svelte-preprocess: true
+  sharp: true
 minimumReleaseAgeExclude:
   - '@better-auth/drizzle-adapter@1.7.8'
   - better-auth@1.7.8

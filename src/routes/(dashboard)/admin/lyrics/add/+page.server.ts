@@ -1,6 +1,6 @@
-import { db } from '#lib/drizzle';
-import { songs, lyrics } from '#db/schema';
-import { supabase } from '#lib/supabase';
+import { db } from '#lib/drizzle.ts';
+import { songs, lyrics } from '#db/schema.ts';
+import { supabase } from '#lib/supabase.ts';
 import { and, or, ilike, eq, desc, sql } from 'drizzle-orm';
 import { fail } from '@sveltejs/kit';
 

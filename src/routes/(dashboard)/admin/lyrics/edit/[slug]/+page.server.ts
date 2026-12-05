@@ -1,6 +1,6 @@
-import { db } from '#lib/drizzle';
-import { songs, lyrics } from '#db/schema'; // adjust to your actual schema path
-import { supabase } from '#lib/supabase'; // still needed for Storage — Drizzle has no file storage API
+import { db } from '#lib/drizzle.ts';
+import { songs, lyrics } from '#db/schema.ts'; // adjust to your actual schema path
+import { supabase } from '#lib/supabase.ts'; // still needed for Storage — Drizzle has no file storage API
 import { eq } from 'drizzle-orm';
 import { fail } from '@sveltejs/kit';
 

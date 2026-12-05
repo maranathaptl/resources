@@ -1,4 +1,5 @@
 <script lang="ts">
+  import DemoLinks from './demo/DemoLinks.svelte';
   import { page } from '$app/state';
   import MPTLNavbarItem from '#components/MPTLNavbarItem.svelte';
   import type { LayoutProps } from './$types';
@@ -42,3 +43,5 @@
     </small>
   </footer>
 </div>
+
+<DemoLinks />
