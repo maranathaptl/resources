@@ -1,4 +1,4 @@
-import { supabase } from '$lib/supabase';
+import { supabase } from '#lib/supabase';
 import type { PostgrestFilterBuilder } from '@supabase/supabase-js';
 
 export const prerender = false;

@@ -1,20 +1,20 @@
 <script lang="ts">
-  import SheetMusic from '$media/sheet-music.png';
-  import Chords from '$media/chords.png';
-  import Lyrics from '$media/lyrics.png';
-  import Recordings from '$media/recording.png';
-  import Choreography from '$media/choreography.png';
-  import Guidelines from '$media/guidelines.png';
+  import SheetMusic from '#media/sheet-music.png';
+  import Chords from '#media/chords.png';
+  import Lyrics from '#media/lyrics.png';
+  import Recordings from '#media/recording.png';
+  import Choreography from '#media/choreography.png';
+  import Guidelines from '#media/guidelines.png';
 
   // Low res media
-  import SheetMusicLowRes from '$media/sheet-music.png.webp';
-  import ChordsLowRes from '$media/chords.png.webp';
-  import LyricsLowRes from '$media/lyrics.png.webp';
-  import RecordingsLowRes from '$media/recording.png.webp';
-  import ChoreographyLowRes from '$media/choreography.png.webp';
-  import GuidelinesLowRes from '$media/guidelines.png.webp';
+  import SheetMusicLowRes from '#media/sheet-music.png.webp';
+  import ChordsLowRes from '#media/chords.png.webp';
+  import LyricsLowRes from '#media/lyrics.png.webp';
+  import RecordingsLowRes from '#media/recording.png.webp';
+  import ChoreographyLowRes from '#media/choreography.png.webp';
+  import GuidelinesLowRes from '#media/guidelines.png.webp';
 
-  import MPTLTile from '$components/MPTLTile.svelte';
+  import MPTLTile from '#components/MPTLTile.svelte';
 </script>
 
 <svelte:head>

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { Optional } from '$lib/types';
+  import type { Optional } from '#lib/types';
 
   let {
     url,

@@ -1,7 +1,7 @@
-import { db } from '$lib/drizzle';
-import { lyrics, songs, references, resourcesLinks } from '$db/schema';
-import { getLyricsUrl, getSheetMusicUrl } from '$lib/helpers';
-import { parseXml } from '$lib/xml-parser';
+import { db } from '#lib/drizzle';
+import { lyrics, songs, references, resourcesLinks } from '#db/schema';
+import { getLyricsUrl, getSheetMusicUrl } from '#lib/helpers';
+import { parseXml } from '#lib/xml-parser';
 import { eq } from 'drizzle-orm';
 
 export const prerender = false;
@@ -18,7 +18,7 @@ export async function load({ params }) {
     })
     .from(lyrics)
     .innerJoin(songs, eq(lyrics.songId, songs.id))
-    .where(eq(lyrics.id, _id))
+    .where(eq(lyrics.songId, _id))
     .then((rows) => rows[0] ?? null);
 
   const referencesData = await db

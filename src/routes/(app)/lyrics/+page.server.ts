@@ -1,5 +1,5 @@
-import { db } from '$lib/drizzle';
-import { songs, lyrics } from '$db/schema'; // adjust to your actual schema path
+import { db } from '#lib/drizzle';
+import { songs, lyrics } from '#db/schema'; // adjust to your actual schema path
 import { and, or, ilike, eq, exists, desc, sql } from 'drizzle-orm';
 
 export const prerender = false;

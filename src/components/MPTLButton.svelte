@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { handleLinkTarget, handleVariants } from '$lib/helpers';
-  import type { Optional } from '$lib/types';
+  import { handleLinkTarget, handleVariants } from '#lib/helpers';
+  import type { Optional } from '#lib/types';
 
   let {
     children,

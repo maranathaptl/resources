@@ -1,0 +1,22 @@
+allowBuilds:
+  '@parcel/watcher': true
+  esbuild: true
+  svelte-preprocess: true
+minimumReleaseAgeExclude:
+  - '@better-auth/drizzle-adapter@1.7.8'
+  - better-auth@1.7.8
+  - '@better-auth/core@1.7.8'
+  - '@better-auth/kysely-adapter@1.7.8'
+  - '@better-auth/memory-adapter@1.7.8'
+  - '@better-auth/mongo-adapter@1.7.8'
+  - '@better-auth/prisma-adapter@1.7.8'
+  - '@better-auth/telemetry@1.7.8'
+  - '@supabase/cli-darwin-arm64@2.121.0'
+  - '@supabase/cli-darwin-x64@2.121.0'
+  - '@supabase/cli-linux-arm64-musl@2.121.0'
+  - '@supabase/cli-linux-arm64@2.121.0'
+  - '@supabase/cli-linux-x64-musl@2.121.0'
+  - '@supabase/cli-linux-x64@2.121.0'
+  - '@supabase/cli-windows-arm64@2.121.0'
+  - '@supabase/cli-windows-x64@2.121.0'
+  - supabase@2.121.0

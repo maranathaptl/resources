@@ -1,12 +1,12 @@
 <script lang="ts">
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
-  import { browser } from '$app/environment';
-  import MPTLFormField from '$components/MPTLFormField.svelte';
-  import MPTLButton from '$components/MPTLButton.svelte';
-  import Lyrics from '$media/lyrics.png.webp';
-  import MPTLCard from '$components/MPTLCard.svelte';
-  import MPTLCardHeader from '$components/MPTLCardHeader.svelte';
+  import { browser } from '$app/env';
+  import MPTLFormField from '#components/MPTLFormField.svelte';
+  import MPTLButton from '#components/MPTLButton.svelte';
+  import Lyrics from '#media/lyrics.png.webp';
+  import MPTLCard from '#components/MPTLCard.svelte';
+  import MPTLCardHeader from '#components/MPTLCardHeader.svelte';
 
   interface Props {
     data: any;

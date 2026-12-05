@@ -1,9 +1,8 @@
 <script lang="ts">
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
 
-  export let link: string;
-
-  $: isActive = $page.url.pathname === link;
+  let {link} = $props();
+  let isActive = $derived(page.url.pathname === link);
 </script>
 
 <li class="mptl-navbar__item" class:is-active={isActive}>

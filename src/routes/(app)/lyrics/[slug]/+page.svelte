@@ -1,8 +1,8 @@
 <script lang="ts">
-  import Lyrics from '$media/lyrics.png.webp';
+  import Lyrics from '#media/lyrics.png.webp';
   import { page } from '$app/state';
   import LyricChunk from './LyricChunk.svelte';
-  import MPTLReferences from '$components/MPTLReferences.svelte';
+  import MPTLReferences from '#components/MPTLReferences.svelte';
 
   let { data } = $props();
 

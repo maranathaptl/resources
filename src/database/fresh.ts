@@ -1,6 +1,6 @@
 import { reset } from 'drizzle-seed';
-import { db } from '$lib/drizzle';
-import * as schema from '$db/schema';
+import { db } from '#lib/drizzle';
+import * as schema from '#db/schema';
 
 async function run() {
   await reset(db, schema);

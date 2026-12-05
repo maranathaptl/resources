@@ -1,8 +1,8 @@
 <script lang="ts">
-import Lyrics from '$media/lyrics.png.webp';
-import MPTLFormField from '$components/MPTLFormField.svelte';
-import MPTLButton from '$components/MPTLButton.svelte';
-import MPTLSelectField from '$components/MPTLSelectField.svelte';
+import Lyrics from '#media/lyrics.png.webp';
+import MPTLFormField from '#components/MPTLFormField.svelte';
+import MPTLButton from '#components/MPTLButton.svelte';
+import MPTLSelectField from '#components/MPTLSelectField.svelte';
 let {
   data,
   form

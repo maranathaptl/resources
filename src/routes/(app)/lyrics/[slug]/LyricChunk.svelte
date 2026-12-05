@@ -1,7 +1,7 @@
 <script lang="ts">
-  import MPTLButton from '$components/MPTLButton.svelte';
+  import MPTLButton from '#components/MPTLButton.svelte';
   import { page } from '$app/state';
-  import type { LyricsResult } from '$lib/types';
+  import type { LyricsResult } from '#lib/types';
 
   let { id, lyric, ...props }: { id: string, lyric: LyricsResult } = $props();
   let isHovered: boolean = $state(false);

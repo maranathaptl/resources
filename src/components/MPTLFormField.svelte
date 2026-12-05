@@ -1,14 +1,15 @@
 <script lang="ts">
-  export let label: string;
-  export let value: any = '';
-  export let helper: string = '';
-  export let type: string = 'text';
-  export let placeholder: string = helper || label;
-  export let name: string = '';
-  export let required: boolean = false;
-  export let readonly: boolean = false;
-  export let disabled: boolean = false;
-  export let error: boolean = false;
+  let {
+    label,
+    value = undefined,
+    helper = undefined,
+    type = 'text',
+    placeholder = helper || label,
+    name = undefined,
+    error = false,
+    isDisabled = false,
+    ...props
+  } = $props();
 
   const onInput = (e: any) => (value = e.target.value);
 </script>
@@ -23,9 +24,8 @@
     {placeholder}
     {name}
     {value}
-    {required}
-    {readonly}
-    {disabled}
+    disabled={isDisabled}
+    {...props}
     on:input={onInput}
   />
   {#if helper}

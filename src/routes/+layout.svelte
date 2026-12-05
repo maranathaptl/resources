@@ -1,9 +1,9 @@
 <script lang="ts">
   import { page } from '$app/state';
-  import MPTLNavbarItem from '$components/MPTLNavbarItem.svelte';
+  import MPTLNavbarItem from '#components/MPTLNavbarItem.svelte';
   import type { LayoutProps } from './$types';
-  import MPTLLoadingBar from '$components/MPTLLoadingBar.svelte';
-  import '$styles/main.scss';
+  import MPTLLoadingBar from '#components/MPTLLoadingBar.svelte';
+  import '#styles/main.scss';
 
   let { children }: LayoutProps = $props();
 </script>
@@ -29,7 +29,7 @@
       </section>
     </header>
     <main class="content-wrap">
-      {@render children()}
+      {@render children?.()}
     </main>
   </section>
 

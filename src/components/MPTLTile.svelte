@@ -1,12 +1,12 @@
 <script lang="ts">
-  import type { Optional } from "$lib/types";
-
-  export let title: string;
-  export let media: string|any;
-  export let lowResMedia: Optional<string> = undefined;
-  export let mediaAlt: string;
-  export let link: Optional<string> = undefined;
-  export let isLocked: boolean = false;
+  let {
+    title,
+    media,
+    lowResMedia = undefined,
+    mediaAlt,
+    link = undefined,
+    isLocked = false
+  } = $props();
 </script>
 
 {#if !link}

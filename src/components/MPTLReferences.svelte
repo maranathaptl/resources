@@ -1,6 +1,6 @@
 <script lang="ts">
-  import MPTLReferenceItem from '$components/MPTLReferenceItem.svelte';
-  import { page } from '$app/stores';
+  import MPTLReferenceItem from '#components/MPTLReferenceItem.svelte';
+  import { page } from '$app/state';
 
   type Reference = {
     id: number;
@@ -20,10 +20,19 @@
     chords?: string
   }
 
-  export let references: Reference[];
-  export let linkedReferences: LinkedReferences|null;
-  export let hasFile: boolean = false;
-  export let file: string;
+  interface MPTLReferencesProps {
+    references: Reference[],
+    linkedReferences: LinkedReferences|null,
+    hasFile: boolean,
+    file: string,
+  }
+
+  let {
+    references,
+    linkedReferences,
+    hasFile = false,
+    file
+  }: MPTLReferencesProps = $props();
 </script>
 
 {#if references.length > 0 || linkedReferences}
@@ -36,10 +45,10 @@
         {/each}
       {/if}
       {#if linkedReferences}
-        {#if linkedReferences.lyrics && $page.url.pathname.split('/')[1] !== 'lyrics'}
+        {#if linkedReferences.lyrics && page.url.pathname.split('/')[1] !== 'lyrics'}
           <MPTLReferenceItem type="linked" url={linkedReferences.lyrics}>Lyrics</MPTLReferenceItem>
         {/if}
-        {#if linkedReferences.sheet_music && $page.url.pathname.split('/')[1] !== 'sheet-music'}
+        {#if linkedReferences.sheet_music && page.url.pathname.split('/')[1] !== 'sheet-music'}
           <MPTLReferenceItem type="linked" url={linkedReferences.sheet_music}>Sheet Music</MPTLReferenceItem>
         {/if}
       {/if}

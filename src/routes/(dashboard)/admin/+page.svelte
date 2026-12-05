@@ -1,10 +1,10 @@
 <script>
-  import MPTLTile from '$components/MPTLTile.svelte';
-  import Lyrics from '$media/lyrics.png';
-  import LyricsLowRes from '$media/lyrics.png.webp';
-  import Guidelines from '$media/guidelines.png.webp';
-  import Recordings from "$media/recording.png";
-  import RecordingsLowRes from "$media/recording.png.webp";
+  import MPTLTile from '#components/MPTLTile.svelte';
+  import Lyrics from '#media/lyrics.png';
+  import LyricsLowRes from '#media/lyrics.png.webp';
+  import Guidelines from '#media/guidelines.png.webp';
+  import Recordings from "#media/recording.png";
+  import RecordingsLowRes from "#media/recording.png.webp";
 </script>
 
 <svelte:head>

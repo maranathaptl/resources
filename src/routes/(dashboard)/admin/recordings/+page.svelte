@@ -1,11 +1,11 @@
 <script lang="ts">
-  import MPTLFormField from '$components/MPTLFormField.svelte';
+  import MPTLFormField from '#components/MPTLFormField.svelte';
   import { page } from '$app/state';
-  import MPTLButton from '$components/MPTLButton.svelte';
+  import MPTLButton from '#components/MPTLButton.svelte';
   import { goto } from '$app/navigation';
-  import Lyrics from '$media/lyrics.png.webp';
-  import { browser } from '$app/environment';
-  import { supabase } from '$lib/supabase';
+  import Lyrics from '#media/lyrics.png.webp';
+  import { browser } from '$app/env';
+  import { supabase } from '#lib/supabase';
 
   interface Props {
     data: any;

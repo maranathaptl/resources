@@ -1,7 +1,7 @@
 <script lang="ts">
-  import Lyrics from '$media/lyrics.png.webp';
-  import MPTLFormField from '$components/MPTLFormField.svelte';
-  import MPTLButton from '$components/MPTLButton.svelte';
+  import Lyrics from '#media/lyrics.png.webp';
+  import MPTLFormField from '#components/MPTLFormField.svelte';
+  import MPTLButton from '#components/MPTLButton.svelte';
   import { goto } from '$app/navigation';
   import { enhance } from '$app/forms';
 
