@@ -7,6 +7,7 @@
     "preview": "vite preview",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
     "check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
+    "db:seed": "tsx src/database/seed.ts",
     "db:pull": "pnpm drizzle-kit pull",
     "db:generate": "pnpm drizzle-kit generate",
     "db:migrate": "pnpm db:generate && drizzle-kit migrate",
