@@ -18,7 +18,10 @@
     type?: Optional<string>,
     link?: Optional<string>,
     nativeType?: Optional<'button'|'submit'|'reset'>,
-    isDisabled?: Optional<boolean>
+    isDisabled?: Optional<boolean>,
+    'aria-label'?: Optional<string>,
+    'aria-pressed'?: Optional<boolean>,
+    'aria-controls'?: Optional<string>,
     onclick?: (e: any) => void,
   } = $props();
 </script>
