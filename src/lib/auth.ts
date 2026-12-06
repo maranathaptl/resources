@@ -13,7 +13,7 @@ export const auth = betterAuth({
 		provider: 'pg',
 		schema: schema
 	}),
-	emailAndPassword: { enabled: true },
+	emailAndPassword: { enabled: true, disableSignUp: true },
 	plugins: [
 		sveltekitCookies(getRequestEvent) // make sure this is the last plugin in the array
 	]
