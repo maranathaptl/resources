@@ -3,7 +3,7 @@ import Guidelines from '#media/guidelines.png.webp';
 import MPTLFormField from '#components/MPTLFormField.svelte';
 import MPTLButton from '#components/MPTLButton.svelte';
 
-export let form;
+let {form} = $props();
 </script>
 
 <svelte:head>

@@ -3,11 +3,8 @@
   import MPTLFormField from '#components/MPTLFormField.svelte';
   import MPTLButton from '#components/MPTLButton.svelte';
   import { goto } from '$app/navigation';
-  import { enhance } from '$app/forms';
 
-  export let data: any = [];
-  export let form;
-
+  let {data, form} = $props();
   let isSubmitting = false;
 
   function parseTitle(title: string): string {
@@ -19,7 +16,7 @@
     goto('/admin/lyrics');
   }
 
-  $: isEditingFile = false;
+  let isEditingFile = $state(false);
 </script>
 
 <svelte:head>

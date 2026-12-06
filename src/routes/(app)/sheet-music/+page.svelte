@@ -1,8 +1,8 @@
 <script lang="ts">
   import SheetMusic from '#media/sheet-music.png.webp';
 
-  export let data;
-</script>
+  let {data} = $props();
+ </script>
 
 <svelte:head>
   <title>Sheet Music - Maranatha Resources</title>
