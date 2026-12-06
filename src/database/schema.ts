@@ -1,14 +1,17 @@
+import type { ChordSheetDocument } from '../lib/types';
 import {
   pgTable,
   bigint,
   varchar,
   json,
+  jsonb,
   timestamp,
   pgPolicy,
   text,
   foreignKey,
   integer,
   index,
+  uniqueIndex,
   boolean
 } from 'drizzle-orm/pg-core';
 import { sql } from 'drizzle-orm';
@@ -90,6 +93,26 @@ export const lyrics = pgTable('lyrics', {
   pgPolicy('Enable insert for authenticated users only', { as: 'permissive', for: 'insert', to: ['public'] }),
   pgPolicy('Enable read access for all users', { as: 'permissive', for: 'select', to: ['public'] }),
   pgPolicy('Enable update access for all users', { as: 'permissive', for: 'update', to: ['public'] }),
+]);
+
+export const chordSheets = pgTable('chord_sheets', {
+  id: bigint({ mode: 'number' }).primaryKey().generatedByDefaultAsIdentity({
+    name: 'chord_sheets_id_seq',
+    startWith: 1,
+    increment: 1,
+    minValue: 1,
+    maxValue: Number.MAX_SAFE_INTEGER,
+    cache: 1
+  }),
+  lyricsId: bigint('lyrics_id', { mode: 'number' }).notNull(),
+  document: jsonb('document').$type<ChordSheetDocument>().notNull(),
+}, (table) => [
+  uniqueIndex('chord_sheets_lyrics_id_unique').on(table.lyricsId),
+  foreignKey({
+    columns: [table.lyricsId],
+    foreignColumns: [lyrics.id],
+    name: 'chord_sheets_lyrics_id_fkey'
+  }).onDelete('cascade'),
 ]);
 
 export const references = pgTable('references', {
