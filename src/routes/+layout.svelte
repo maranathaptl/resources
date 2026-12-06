@@ -42,5 +42,3 @@
     </small>
   </footer>
 </div>
-
-<DemoLinks />
