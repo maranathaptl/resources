@@ -228,7 +228,7 @@
           onpointermove={(event) => {
             if (event.pointerType === 'mouse' && !option.disabled) activeIndex = index;
           }}
-          onmousedown={(event) => event.preventDefault()}
+          onpointerdown={(event) => event.preventDefault()}
           onclick={() => selectOption(index)}
           onkeydown={(event) => handleOptionKeydown(event, index)}
         >
@@ -246,7 +246,7 @@
           onpointermove={(event) => {
             if (event.pointerType === 'mouse') activeIndex = options.length;
           }}
-          onmousedown={(event) => event.preventDefault()}
+          onpointerdown={(event) => event.preventDefault()}
           onclick={() => selectOption(options.length)}
           onkeydown={(event) => handleOptionKeydown(event, options.length)}
         >
