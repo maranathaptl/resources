@@ -1,5 +1,5 @@
 import { DOMParser } from 'xmldom';
-import { toArray } from '#lib/helpers';
+import { toArray } from '#lib/helpers.ts';
 
 function filterContent(textContentArray: Array<NodeListOf<ChildNode>>): string {
   if (!textContentArray) return '';
