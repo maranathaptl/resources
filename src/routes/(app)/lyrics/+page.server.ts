@@ -5,8 +5,9 @@ import { and, or, ilike, eq, exists, desc, sql } from 'drizzle-orm';
 export const prerender = false;
 
 export async function load({ url }) {
-  const page = url.searchParams.get('p') ?? 1;
-  const offset = (Number(page) - 1) * 27 || 0;
+  const requestedPage = Number(url.searchParams.get('p'));
+  const page = Number.isSafeInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1;
+  const offset = (page - 1) * 27;
 
   const urlQuery = url.searchParams.get('q') || '';
   const separator = '@';

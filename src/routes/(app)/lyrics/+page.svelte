@@ -8,11 +8,7 @@
   import MPTLCard from '#components/MPTLCard.svelte';
   import MPTLCardHeader from '#components/MPTLCardHeader.svelte';
 
-  interface Props {
-    data: any;
-  }
-
-  let { data }: Props = $props();
+  let { data } = $props();
 
   let currPage = $state(page.url.searchParams.get('p') || '1');
   let value = $state(page.url.searchParams.get('q') || '');
@@ -22,9 +18,9 @@
   let count = $derived(data.count);
 
   $effect(() => {
-    const url = new URL(window.location.href);
-    url.searchParams.append('p', currPage);
-  })
+    currPage = page.url.searchParams.get('p') || '1';
+    value = page.url.searchParams.get('q') || '';
+  });
 
   function parseForUrl(title: string): string {
     return title
@@ -34,53 +30,50 @@
       .replace(/--+/g, '-')
   }
 
+  function navigateToPage(pageNumber: number) {
+    if (!browser) return;
+
+    const totalPages = Math.ceil(count / 27);
+    const targetPage = Math.min(Math.max(pageNumber, 1), Math.max(totalPages, 1));
+    currPage = targetPage.toString();
+
+    const url = new URL(window.location.href);
+    url.searchParams.set('p', currPage);
+    goto(url.pathname + url.search);
+  }
+
   function nextPage(e: Event) {
-    if (browser) {
-      e.preventDefault();
-      const url = new URL(window.location.href);
-      currPage = (parseInt(currPage) + 1).toString();
-      url.searchParams.set('p', parseInt(currPage).toString());
-      const newUrl = url.pathname + url.search;
-      goto(newUrl, { keepFocus: true });
-    }
+    e.preventDefault();
+    const currentPage = Number.parseInt(currPage, 10);
+    navigateToPage((Number.isNaN(currentPage) ? 1 : currentPage) + 1);
   }
 
   function prevPage(e: Event) {
-    if (browser) {
-      e.preventDefault();
-      const url = new URL(window.location.href);
-      currPage = (parseInt(currPage) - 1).toString();
-      url.searchParams.set('p', parseInt(currPage).toString());
-      const newUrl = url.pathname + url.search;
-      goto(newUrl, { keepFocus: true });
-    }
+    e.preventDefault();
+    const currentPage = Number.parseInt(currPage, 10);
+    navigateToPage((Number.isNaN(currentPage) ? 1 : currentPage) - 1);
   }
 
-  function handleSearch() {
-    if (browser) {
-      const url = new URL(window.location.href);
-      if (value === '') {
-        if (url.searchParams.has('q')) {
-          url.searchParams.delete('q');
-          return;
-        }
-      } else {
-        staticValue = value.toString();
-        url.searchParams.set('q', staticValue);
-        const newUrl = url.pathname + url.search;
-        goto(newUrl, { keepFocus: true });
-      }
+  function handleSearch(e: SubmitEvent) {
+    e.preventDefault();
+    if (!browser) return;
+
+    const url = new URL(window.location.href);
+    staticValue = value.toString();
+    if (staticValue) {
+      url.searchParams.set('q', staticValue);
+    } else {
+      url.searchParams.delete('q');
     }
+    currPage = '1';
+    url.searchParams.set('p', currPage);
+    goto(url.pathname + url.search);
   }
 
   function handlePageChange(e: Event) {
-    if (browser) {
-      e.preventDefault();
-      const url = new URL(window.location.href);
-      url.searchParams.set('p', currPage);
-      const newUrl = url.pathname + url.search;
-      goto(newUrl, { keepFocus: true });
-    }
+    e.preventDefault();
+    const requestedPage = Number.parseInt(currPage, 10);
+    navigateToPage(Number.isNaN(requestedPage) ? 1 : requestedPage);
   }
 </script>
 
@@ -101,7 +94,7 @@
 </section>
 
 <h1 class="size-lg weight-bold">Lyrics</h1>
-<form class="flex flow-row wrap-none gap-sm ai-center" onsubmit={() => handleSearch()}>
+<form class="flex flow-row wrap-none gap-sm ai-center" onsubmit={(e) => handleSearch(e)}>
   <MPTLFormField label="Search lyrics" bind:value name="q" />
   <MPTLButton nativeType="submit" type="outlined icon-only">
     {#snippet icon()}
@@ -115,7 +108,7 @@
 {#if songs.length > 0}
   <form onsubmit={(e) => handlePageChange(e)}>
     <section class="w-full flex gap-sm jc-center ai-center">
-      <MPTLButton nativeType="button" type="outlined icon-only" isDisabled={parseInt(currPage) - 1 === 0} onclick={(e) => prevPage(e)}>
+      <MPTLButton nativeType="button" type="outlined icon-only" isDisabled={Number.parseInt(currPage, 10) <= 1} onclick={(e) => prevPage(e)}>
         {#snippet icon()}
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
             <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
@@ -123,7 +116,7 @@
         {/snippet}
       </MPTLButton>
       <input type="text" bind:value={currPage} style="padding: 0.5rem; width: calc(3ch + 1rem); font-size: 14px"> / <span>{Math.ceil(count / 27)}</span>
-      <MPTLButton nativeType="button" type="outlined icon-only" isDisabled={Math.ceil(count / 27) === parseInt(currPage)} onclick={(e) => nextPage(e)}>
+      <MPTLButton nativeType="button" type="outlined icon-only" isDisabled={Number.parseInt(currPage, 10) >= Math.ceil(count / 27)} onclick={(e) => nextPage(e)}>
         {#snippet icon()}
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
             <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
@@ -152,7 +145,7 @@
 {#if songs.length > 0}
   <form onsubmit={(e) => handlePageChange(e)}>
     <section class="w-full flex gap-sm jc-center ai-center">
-      <MPTLButton nativeType="button" type="outlined icon-only" isDisabled={parseInt(currPage) - 1 === 0} onclick={(e) => prevPage(e)}>
+      <MPTLButton nativeType="button" type="outlined icon-only" isDisabled={Number.parseInt(currPage, 10) <= 1} onclick={(e) => prevPage(e)}>
         {#snippet icon()}
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
             <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
@@ -160,7 +153,7 @@
         {/snippet}
       </MPTLButton>
       <input type="text" bind:value={currPage} style="padding: 0.5rem; width: calc(3ch + 1rem); font-size: 14px"> / <span>{Math.ceil(count / 27)}</span>
-      <MPTLButton nativeType="button" type="outlined icon-only" isDisabled={Math.ceil(count / 27) === parseInt(currPage)} onclick={(e) => nextPage(e)}>
+      <MPTLButton nativeType="button" type="outlined icon-only" isDisabled={Number.parseInt(currPage, 10) >= Math.ceil(count / 27)} onclick={(e) => nextPage(e)}>
         {#snippet icon()}
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
             <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
