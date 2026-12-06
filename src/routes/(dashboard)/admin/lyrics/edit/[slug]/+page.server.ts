@@ -1,7 +1,7 @@
 import { db } from '#lib/drizzle.ts';
 import { songs, lyrics } from '#db/schema.ts'; // adjust to your actual schema path
 import { supabase } from '#lib/supabase.ts'; // still needed for Storage — Drizzle has no file storage API
-import { eq } from 'drizzle-orm';
+import { desc, eq } from 'drizzle-orm';
 import { fail } from '@sveltejs/kit';
 
 export const prerender = false;
@@ -28,9 +28,14 @@ export async function load({ params }) {
       artist: lyricsRow.songAuthor,
     },
   ];
+  const files = await db
+    .select({ id: songs.id, title: songs.title })
+    .from(songs)
+    .orderBy(desc(songs.id));
 
   return {
     header: header || [],
+    files,
     songId: lyricsRow.songId,
     lyricsId: lyricsRow.id,
     lyricsFile: lyricsRow.file,

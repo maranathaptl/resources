@@ -2,10 +2,26 @@
   import Lyrics from '#media/lyrics.png.webp';
   import MPTLFormField from '#components/MPTLFormField.svelte';
   import MPTLButton from '#components/MPTLButton.svelte';
+  import MPTLComboField from '#components/MPTLComboField.svelte';
+  import { enhance } from '$app/forms';
   import { goto } from '$app/navigation';
 
-  let {data, form} = $props();
-  let isSubmitting = false;
+  let {data} = $props();
+  let isSubmitting = $state(false);
+  const initialTitle = data.header[0].title ?? '';
+  let title = $state(initialTitle);
+  let songOptions = $derived(
+    data.files
+      .filter(
+        (song): song is typeof song & { title: string } =>
+          typeof song.title === 'string' && song.title.toLowerCase().includes(title.toLowerCase())
+      )
+      .slice(0, 5)
+      .map((song) => ({
+        value: String(song.id),
+        label: song.title,
+      }))
+  );
 
   function parseTitle(title: string): string {
     return title.replace(/\w\S*/g, (txt) => txt.charAt(0).toUpperCase() + txt.substring(1).toLowerCase());
@@ -20,8 +36,8 @@
 </script>
 
 <svelte:head>
-  <title>{ parseTitle(data.header[0].title) } Lyrics - Maranatha Resources</title>
-  <meta name="description" content="{ parseTitle(data.header[0].title) } Lyrics - Maranatha Resources"/>
+  <title>{ parseTitle(data.header[0].title ?? '') } Lyrics - Maranatha Resources</title>
+  <meta name="description" content="{ parseTitle(data.header[0].title ?? '') } Lyrics - Maranatha Resources"/>
   <meta property="og:image" content={Lyrics} />
   <meta name="twitter:image" content={Lyrics} />
 </svelte:head>
@@ -31,7 +47,7 @@
     <ul class="mptl-pathbar__wrapper">
       <li><a href="/admin">Home</a></li>
       <li><a href="/admin/lyrics">Lyrics</a></li>
-      <li class="is-active">Edit '{ parseTitle(data.header[0].title) }'</li>
+      <li class="is-active">Edit '{ parseTitle(data.header[0].title ?? '') }'</li>
     </ul>
   </nav>
 </section>
@@ -55,7 +71,13 @@
     <div class="none">
       <MPTLFormField label="ID" name="id" value={data.songId} />
     </div>
-    <MPTLFormField label="Title" name="title" value={ data.header[0].title} />
+    <MPTLComboField
+      label="Title"
+      name="title"
+      bind:value={title}
+      options={songOptions}
+      createLabel="+ Create new song"
+    />
     <MPTLFormField label="Artist" name="artist" value={ data.header[0].artist } />
     <div class="flex gap-sm">
       {#if !isEditingFile}

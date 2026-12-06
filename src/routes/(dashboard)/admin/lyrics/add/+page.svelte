@@ -2,6 +2,7 @@
 import Lyrics from '#media/lyrics.png.webp';
 import MPTLFormField from '#components/MPTLFormField.svelte';
 import MPTLButton from '#components/MPTLButton.svelte';
+import MPTLComboField from '#components/MPTLComboField.svelte';
 import MPTLSelectField from '#components/MPTLSelectField.svelte';
 let {
   data,
@@ -9,6 +10,16 @@ let {
 } = $props();
 
 let songs = $derived(data.files);
+let title = $state(form?.title ?? '');
+let songOptions = $derived(
+  songs
+    .filter((song) => song.title.toLowerCase().includes(title.toLowerCase()))
+    .slice(0, 5)
+    .map((song) => ({
+      value: String(song.id),
+      label: song.title,
+    }))
+);
 </script>
 
 <svelte:head>
@@ -31,20 +42,15 @@ let songs = $derived(data.files);
 <h1 class="size-lg weight-bold">Add Lyrics</h1>
 
 <form method="post" enctype="multipart/form-data" class="flex flow-column gap-md p-xl r-lg fill-surface-200">
-  <MPTLSelectField
+  <MPTLComboField
     required
     label="Title"
     name="title"
     error={form?.titleMissing}
     helper={form?.titleMissing ? 'Title field is required.' : undefined}
-    value={form?.title ? form?.title : ''}
-    nativeType="combobox"
-    onCreateLabel="Create new song"
-    options={songs.flatMap(song => ({
-      value: song.id,
-      label: song.title,
-    }))}
-    isCreationEnabled
+    bind:value={title}
+    options={songOptions}
+    createLabel="+ Create new song"
   />
   <MPTLFormField required label="Artist" type="text" name="artist" error={form?.artistMissing} helper={form?.artistMissing ? 'Artist field is required.' : 'Put \'Unknown Artist\' if there are no known artists.'} value={form?.artist ? form?.artist : ''} />
   <MPTLSelectField
