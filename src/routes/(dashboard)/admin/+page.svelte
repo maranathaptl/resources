@@ -5,6 +5,8 @@
   import Guidelines from '#media/guidelines.png.webp';
   import Recordings from "#media/recording.png";
   import RecordingsLowRes from "#media/recording.png.webp";
+  import Chords from "#media/chords.png";
+  import ChordsLowRes from "#media/chords.png.webp";
 </script>
 
 <svelte:head>
@@ -24,6 +26,13 @@
     lowResMedia={LyricsLowRes}
     mediaAlt="Lyrics hero"
     link="/admin/lyrics"
+  />
+  <MPTLTile
+    title="Manage Chords"
+    media={Chords}
+    lowResMedia={ChordsLowRes}
+    mediaAlt="Recordings hero"
+    link="/admin/chords"
   />
   <MPTLTile
     title="Manage Recordings"

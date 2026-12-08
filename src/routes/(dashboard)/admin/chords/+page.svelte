@@ -1,5 +1,5 @@
 <svelte:head>
-  <title>Chords - Maranatha Resources</title>
+  <title>Manage Chords - Maranatha Resources</title>
   <meta name="description" content="Chord tools are being rebuilt." />
 </svelte:head>
 
@@ -7,7 +7,7 @@
   <nav aria-label="pathbar">
     <ul class="mptl-pathbar__wrapper">
       <li><a href="/admin">Admin</a></li>
-      <li class="is-active">Chords</li>
+      <li class="is-active">Manage chords</li>
     </ul>
   </nav>
 </section>

@@ -1,46 +1,14 @@
 <script lang="ts">
-  import type { HTMLInputAttributes } from 'svelte/elements';
-
-  export type ComboFieldOption = {
-    label: string;
-    value: string;
-    disabled?: boolean;
-  };
+  import type { MPTLComboFieldOption } from '#lib/types.ts';
 
   const generatedId = $props.id();
 
-  type Props = Omit<
-    HTMLInputAttributes,
-    | 'id'
-    | 'name'
-    | 'value'
-    | 'type'
-    | 'placeholder'
-    | 'disabled'
-    | 'required'
-    | 'readonly'
-    | 'role'
-    | 'aria-autocomplete'
-    | 'aria-controls'
-    | 'aria-expanded'
-    | 'aria-haspopup'
-    | 'aria-activedescendant'
-    | 'aria-invalid'
-    | 'aria-describedby'
-    | 'oninput'
-    | 'onfocus'
-    | 'onblur'
-    | 'onkeydown'
-    | 'onmousedown'
-    | 'onsearch'
-    | 'onselect'
-    | 'class'
-  > & {
+  interface MPTLComboFieldProps {
     id?: string;
     name?: string;
     label: string;
     value?: string;
-    options?: ComboFieldOption[];
+    options?: MPTLComboFieldOption[];
     createLabel?: string;
     helper?: string;
     placeholder?: string;
@@ -49,7 +17,7 @@
     required?: boolean;
     readOnly?: boolean;
     onquery?: (query: string) => void;
-    onoptionselect?: (option: ComboFieldOption) => void;
+    onoptionselect?: (option: MPTLComboFieldOption) => void;
     oncreate?: (query: string) => void;
     class?: string;
   };
@@ -73,7 +41,7 @@
     oncreate,
     class: inputClass = '',
     ...inputProps
-  }: Props = $props();
+  }: MPTLComboFieldProps = $props();
 
   let isFocused = $state(false);
   let isDismissed = $state(false);

@@ -105,7 +105,7 @@
   <nav aria-label="pathbar">
     <ul class="mptl-pathbar__wrapper">
       <li><a href="/admin">Admin</a></li>
-      <li class="is-active">Lyrics</li>
+      <li class="is-active">Manage lyrics</li>
     </ul>
   </nav>
 </section>

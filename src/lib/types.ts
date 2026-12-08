@@ -16,3 +16,9 @@ export type Lyrics = {
   header: LyricsHeader,
   results: LyricsResult[]
 }
+
+export type MPTLComboFieldOption = {
+  label: string,
+  value: string,
+  disabled?: boolean
+}

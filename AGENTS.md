@@ -11,3 +11,4 @@
 - Check `src/components` for an existing component before creating a new one. Match its himig usage.
 - Change himig settings only in `src/styles/main.scss`, never inline in components.
 - For himig APIs, read `node_modules/@matteusan/himig` (README/source). Do not guess names.
+- For component prop types, use interfaces instead of types.
