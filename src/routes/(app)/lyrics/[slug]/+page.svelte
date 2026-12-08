@@ -3,20 +3,14 @@
   import { page } from '$app/state';
   import LyricChunk from './LyricChunk.svelte';
   import MPTLReferences from '#components/MPTLReferences.svelte';
-  import MPTLButton from '#components/MPTLButton.svelte';
 
   let { data } = $props();
-  let semitoneShift = $state(0);
 
   function parseTitle(title: string|null): string {
     return title?.replace(/\w\S*/g, (txt) => txt.charAt(0).toUpperCase() + txt.substring(1).toLowerCase()) || 'Title';
   }
 
   let id = $derived(page.url.hash.slice(1));
-
-  function shiftBy(semitones: number): void {
-    semitoneShift = Math.max(-11, Math.min(11, semitoneShift + semitones));
-  }
 </script>
 
 <svelte:head>
@@ -43,33 +37,10 @@
         <h2 class="size-lg weight-bold">{ parseTitle(data.header[0].title) }</h2>
         <p class="body">{ data.header[0].artist }</p>
       </div>
-      {#if data.chordSheet}
-        <section class="mb-lg flex flow-column gap-sm" aria-labelledby="transpose-heading">
-          <h3 id="transpose-heading" class="size-sm weight-bold">Transpose chords</h3>
-          <div class="flex flow-row wrap-wrap gap-sm ai-center" role="group" aria-label="Transpose displayed chords">
-            <MPTLButton nativeType="button" type="outlined" isDisabled={semitoneShift <= -11} onclick={() => shiftBy(-1)}>
-              Down one semitone
-            </MPTLButton>
-            <MPTLButton nativeType="button" type="outlined" isDisabled={semitoneShift >= 11} onclick={() => shiftBy(1)}>
-              Up one semitone
-            </MPTLButton>
-            <MPTLButton nativeType="button" type="outlined" isDisabled={semitoneShift === 0} onclick={() => (semitoneShift = 0)}>
-              Reset
-            </MPTLButton>
-          </div>
-          <p aria-live="polite">
-            {semitoneShift === 0
-              ? 'Original key'
-              : `${semitoneShift > 0 ? '+' : ''}${semitoneShift} semitones from the original key`}
-          </p>
-        </section>
-      {/if}
       {#each data.lyrics as lyric}
         <LyricChunk
           id={id}
           lyric={lyric}
-          baseKey={data.chordSheet?.baseKey ?? null}
-          transposeSemitones={semitoneShift}
         />
       {/each}
     </div>

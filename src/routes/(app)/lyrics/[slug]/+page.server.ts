@@ -1,8 +1,7 @@
 import { error } from '@sveltejs/kit';
 import { db } from '#lib/drizzle.ts';
-import { chordSheets, lyrics, songs, references, resourcesLinks } from '#db/schema.ts';
+import { lyrics, songs, references, resourcesLinks } from '#db/schema.ts';
 import { getLyricsUrl, getSheetMusicUrl } from '#lib/helpers.ts';
-import { isChordSheetDocument, mapChordAnnotations } from '#lib/chord-sheet.ts';
 import { parseXml } from '#lib/xml-parser.ts';
 import { eq } from 'drizzle-orm';
 
@@ -36,12 +35,6 @@ export async function load({ params }) {
     .where(eq(resourcesLinks.lyricsId, lyricsRow.id))
     .then((rows) => rows[0] ?? null);
 
-  const storedSheet = await db
-    .select({ document: chordSheets.document })
-    .from(chordSheets)
-    .where(eq(chordSheets.lyricsId, lyricsRow.id))
-    .then((rows) => rows[0] ?? null);
-
   let finalLinkedReferences;
 
   if (!linkedReferences) {
@@ -54,8 +47,6 @@ export async function load({ params }) {
   }
 
   const parsedLyrics = await parseXml(lyricsRow.file);
-  const chordSheet = isChordSheetDocument(storedSheet?.document) ? storedSheet.document : null;
-  const lyricsWithChords = mapChordAnnotations(parsedLyrics.results, chordSheet);
   const header = [
     {
       title: lyricsRow.songTitle,
@@ -65,8 +56,7 @@ export async function load({ params }) {
 
   return {
     header: header || [],
-    lyrics: lyricsWithChords || [],
-    chordSheet,
+    lyrics: parsedLyrics.results || [],
     references: referencesData || [],
     linkedReferences: finalLinkedReferences,
     lyricsId: lyricsRow.id,

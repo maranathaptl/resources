@@ -1,4 +1,3 @@
-import type { ChordSheetDocument } from '../lib/types';
 import {
   pgTable,
   bigint,
@@ -105,7 +104,7 @@ export const chordSheets = pgTable('chord_sheets', {
     cache: 1
   }),
   lyricsId: bigint('lyrics_id', { mode: 'number' }).notNull(),
-  document: jsonb('document').$type<ChordSheetDocument>().notNull(),
+  document: jsonb('document').notNull(),
 }, (table) => [
   uniqueIndex('chord_sheets_lyrics_id_unique').on(table.lyricsId),
   foreignKey({

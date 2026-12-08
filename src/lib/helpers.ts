@@ -1,4 +1,4 @@
-import { supabase } from '#lib/supabase';
+import { supabase } from '#lib/supabase.ts';
 
 export function handleLinkTarget(link: string) {
   const isLinkExternal = !link.startsWith('/') && !link.startsWith('#');
