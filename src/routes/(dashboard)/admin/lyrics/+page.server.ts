@@ -1,6 +1,7 @@
 import { db } from "#lib/drizzle.ts";
 import { lyrics, songs } from "#db/schema.ts";
 import { and, or, ilike, eq, exists, desc, sql } from 'drizzle-orm';
+import { parseLyricsSearchQuery } from '#lib/lyrics-search-query.ts';
 
 export const prerender = false;
 
@@ -10,11 +11,7 @@ export async function load({ url }) {
   const offset = (page - 1) * 27;
 
   const urlQuery = url.searchParams.get('q') || '';
-  const separator = '@';
-  const separatorIndex = urlQuery.indexOf(separator);
-
-  const title = separatorIndex !== -1 ? urlQuery.substring(0, separatorIndex - 1).trim() : urlQuery.trim();
-  const artist = separatorIndex !== -1 ? urlQuery.substring(separatorIndex + 2).trim() : urlQuery.trim();
+  const { title, author, hasSeparator } = parseLyricsSearchQuery(urlQuery);
 
   // songs that have at least one matching lyrics row (equivalent to lyrics!inner)
   const hasLyrics = exists(
@@ -23,8 +20,8 @@ export async function load({ url }) {
 
   const searchCondition = !urlQuery
     ? undefined
-    : separatorIndex !== -1
-      ? and(ilike(songs.title, `%${title}%`), ilike(songs.author, `%${artist}%`))
+    : hasSeparator
+      ? and(ilike(songs.title, `%${title}%`), ilike(songs.author, `%${author}%`))
       : or(ilike(songs.title, `%${urlQuery}%`), ilike(songs.author, `%${urlQuery}%`));
 
   const whereClause = searchCondition ? and(hasLyrics, searchCondition) : hasLyrics;
